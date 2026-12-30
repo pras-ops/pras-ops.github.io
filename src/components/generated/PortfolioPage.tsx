@@ -5,6 +5,7 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { Github, Linkedin, Mail, Menu, X, ChevronDown, Brain, ArrowRight, Eye, Shield, Layers, FileText, Zap, Target } from 'lucide-react';
 import { useNavigate, Link } from 'react-router-dom';
 import TiltCard from '../TiltCard';
+import EmailMenu from '../EmailMenu';
 
 // Lazy-load Three.js background — keeps it off the critical rendering path so the page paints fast
 const HeroBackground = lazy(() => import('../NetworkBackground'));
@@ -539,9 +540,9 @@ const PortfolioPage: React.FC = () => {
                 Open to AI engineering roles and technical conversations. Based in India (IST).
               </p>
               <div className="flex gap-4">
-                <a href="mailto:jacobprashant20@gmail.com" className="press p-4 rounded-full text-white hover:bg-primary/80 bg-slate-800 transition-colors" title="Email Prashant">
+                <EmailMenu label="Email Prashant" side="top" align="center" className="press p-4 rounded-full text-white hover:bg-primary/80 bg-slate-800 transition-colors">
                   <Mail size={24} />
-                </a>
+                </EmailMenu>
                 <a href="https://github.com/pras-ops" target="_blank" rel="noreferrer" className="press p-4 rounded-full text-white hover:bg-slate-700 bg-slate-800 transition-colors" title="GitHub">
                   <Github size={24} />
                 </a>

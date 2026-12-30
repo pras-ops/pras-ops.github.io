@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Mail, Github, Linkedin, ArrowRight, ArrowUpRight } from 'lucide-react';
+import EmailMenu from './EmailMenu';
 
 const ease = [0.25, 1, 0.5, 1] as const;
 
@@ -138,15 +139,13 @@ const WorkWithMePage: React.FC = () => {
             </p>
 
             <div className="flex flex-wrap gap-4">
-              <a
-                href="mailto:jacobprashant20@gmail.com"
+              <EmailMenu
+                hoverBackground="#fef3c7"
                 className="inline-flex items-center gap-2 transition-colors"
                 style={{ background: '#fff', color: '#92400e', fontWeight: 600, padding: '0.75rem 1.5rem', borderRadius: '9999px', fontSize: '0.9rem' }}
-                onMouseEnter={e => (e.currentTarget.style.background = '#fef3c7')}
-                onMouseLeave={e => (e.currentTarget.style.background = '#fff')}
               >
                 Get in touch <ArrowRight size={16} />
-              </a>
+              </EmailMenu>
               <button
                 onClick={() => document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })}
                 className="inline-flex items-center gap-2 transition-colors"
@@ -208,13 +207,13 @@ const WorkWithMePage: React.FC = () => {
             <p style={{ color: '#78350f', lineHeight: 1.65, maxWidth: '42rem', marginBottom: '1.25rem' }}>
               Ask anyway. Good signs are that it happens often, follows steps you can explain, or means copying information from one place to another. It can be a one-hour fix or a full system, in any industry.
             </p>
-            <a
-              href="mailto:jacobprashant20@gmail.com"
+            <EmailMenu
+              hoverBackground="#78350f"
               className="inline-flex items-center gap-2"
               style={{ background: '#92400e', color: '#fff', fontWeight: 600, padding: '0.75rem 1.5rem', borderRadius: '9999px', fontSize: '0.9rem' }}
             >
               Tell me about your task <ArrowRight size={16} />
-            </a>
+            </EmailMenu>
           </div>
         </section>
 
@@ -273,15 +272,13 @@ const WorkWithMePage: React.FC = () => {
               Send me a few lines about the task and the tools you use. I'll tell you honestly whether it is worth automating.
             </p>
             <div className="flex flex-wrap gap-4">
-              <a
-                href="mailto:jacobprashant20@gmail.com"
+              <EmailMenu
+                hoverBackground="#78350f"
                 className="inline-flex items-center gap-2 transition-colors"
                 style={{ background: '#92400e', color: '#fff', fontWeight: 600, padding: '0.75rem 1.5rem', borderRadius: '9999px', fontSize: '0.9rem' }}
-                onMouseEnter={e => (e.currentTarget.style.background = '#78350f')}
-                onMouseLeave={e => (e.currentTarget.style.background = '#92400e')}
               >
                 <Mail size={16} /> Email me
-              </a>
+              </EmailMenu>
               <a
                 href="https://linkedin.com/in/prashant--j"
                 target="_blank"
