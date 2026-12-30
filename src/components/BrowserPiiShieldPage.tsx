@@ -3,7 +3,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-  ArrowLeft, Github, Package, Shield, ShieldCheck, Zap, Brain, Repeat, Plug,
+  ArrowLeft, Github, Shield, ShieldCheck, Zap, Brain, Repeat, Plug,
   Eraser, FileJson, ListOrdered, Lock, AlertTriangle, Terminal, Cpu, Gauge,
   Globe, ArrowRight, CheckCircle2
 } from 'lucide-react';
@@ -23,8 +23,7 @@ const CodeBlock: React.FC<{ label: string; children: React.ReactNode }> = ({ lab
 
 const BrowserPiiShieldPage: React.FC = () => {
   const navigate = useNavigate();
-  const REPO = 'https://github.com/pras-ops/Local_processing_llm';
-  const NPM = 'https://www.npmjs.com/package/browser-pii-shield';
+  const REPO = 'https://github.com/pras-ops/redactkit';
 
   const features = [
     { icon: Shield, title: 'Privacy-first, zero-leakage', body: 'Cleaning, redaction and restoration run in browser memory via WebGPU. No server-side logs, nothing leaves the device.' },
@@ -42,7 +41,7 @@ const BrowserPiiShieldPage: React.FC = () => {
   ];
 
   const browsers = ['Chrome 113+', 'Edge 113+', 'Safari', 'Firefox'];
-  const stack = ['JavaScript', 'WebGPU', 'WebLLM', 'Llama-3.2-1B', 'NPM SDK', 'MIT'];
+  const stack = ['JavaScript', 'WebGPU', 'WebLLM', 'Llama-3.2-1B', 'MIT'];
   const compliance = ['HIPAA', 'GDPR', 'SOC2'];
   const providers = ['OpenAI', 'Anthropic', 'Groq', 'Cohere', 'OpenRouter'];
 
@@ -82,9 +81,6 @@ await fetch('https://api.openai.com/v1/chat/completions', {
             <ArrowLeft size={18} /> Back to portfolio
           </button>
           <div className="flex items-center gap-2">
-            <a href={NPM} target="_blank" rel="noreferrer" className="press inline-flex items-center gap-2 text-sm px-4 py-2 rounded-full border border-border hover:border-primary/50 transition-colors">
-              <Package size={16} /> npm
-            </a>
             <a href={REPO} target="_blank" rel="noreferrer" className="press inline-flex items-center gap-2 text-sm px-4 py-2 rounded-full border border-border hover:border-primary/50 transition-colors">
               <Github size={16} /> GitHub
             </a>
@@ -131,9 +127,6 @@ await fetch('https://api.openai.com/v1/chat/completions', {
             </div>
 
             <div className="mt-8 flex flex-wrap gap-4">
-              <a href={NPM} target="_blank" rel="noreferrer" className="press inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-primary-foreground font-medium border border-primary/20 shadow-lg shadow-primary/20 hover:brightness-110 transition-all">
-                <Package size={18} /> npm install browser-pii-shield
-              </a>
               <a href={REPO} target="_blank" rel="noreferrer" className="press inline-flex items-center gap-2 px-6 py-3 rounded-full border border-border hover:border-primary/50 transition-all">
                 <Github size={18} /> Source
               </a>
@@ -147,7 +140,7 @@ await fetch('https://api.openai.com/v1/chat/completions', {
           <section>
             <SectionLabel>How it works</SectionLabel>
             <h2 className="text-2xl md:text-3xl font-bold mb-6">Redact on the way out, restore on the way back</h2>
-            <div className="grid lg:grid-cols-[1fr_auto_1fr] gap-4 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr] gap-4 items-center">
               <div className="rounded-2xl border border-border bg-card/40 p-5">
                 <div className="flex items-center gap-2 text-xs font-mono text-emerald-300 mb-3">
                   <Lock size={13} /> on your device
@@ -179,7 +172,7 @@ await fetch('https://api.openai.com/v1/chat/completions', {
           <section>
             <SectionLabel>Key features</SectionLabel>
             <h2 className="text-2xl md:text-3xl font-bold mb-8">Everything stays on the client</h2>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               {features.map((f) => (
                 <div key={f.title} className="rounded-2xl border border-border bg-card/40 p-6">
                   <div className="p-2 rounded-lg bg-primary/10 border border-primary/20 w-fit mb-4">
@@ -196,7 +189,7 @@ await fetch('https://api.openai.com/v1/chat/completions', {
           <section>
             <SectionLabel>Redaction tiers</SectionLabel>
             <h2 className="text-2xl md:text-3xl font-bold mb-6">Fast by default, smart when needed</h2>
-            <div className="grid md:grid-cols-2 gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div className="rounded-2xl border border-border bg-card/40 p-6">
                 <div className="flex items-center gap-2 mb-3">
                   <Zap size={18} className="text-primary" />
@@ -232,7 +225,7 @@ await fetch('https://api.openai.com/v1/chat/completions', {
           <section>
             <SectionLabel>Quick start</SectionLabel>
             <h2 className="text-2xl md:text-3xl font-bold mb-6">Two ways in</h2>
-            <div className="grid lg:grid-cols-2 gap-5">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
               <div className="space-y-3">
                 <p className="text-sm text-muted-foreground">Reversible redaction — no model required.</p>
                 <CodeBlock label="redact.js">{redactSnippet}</CodeBlock>
@@ -291,7 +284,7 @@ await fetch('https://api.openai.com/v1/chat/completions', {
                 </tbody>
               </table>
             </div>
-            <div className="grid sm:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {[
                 { icon: Cpu, label: 'Model cache load', value: '2–5 s' },
                 { icon: Gauge, label: 'Inference', value: '~15–30 tok/s' },
@@ -317,7 +310,7 @@ await fetch('https://api.openai.com/v1/chat/completions', {
           <section>
             <SectionLabel>Browser support</SectionLabel>
             <h2 className="text-2xl md:text-3xl font-bold mb-6">Where the engines run</h2>
-            <div className="grid sm:grid-cols-2 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div className="rounded-2xl border border-border bg-card/40 p-6">
                 <h3 className="font-bold mb-2">Instant rules</h3>
                 <p className="text-sm text-muted-foreground">All modern desktop &amp; mobile browsers.</p>
@@ -341,8 +334,8 @@ await fetch('https://api.openai.com/v1/chat/completions', {
               MIT-licensed, zero-dependency for the rules tier, and a one-line drop-in for the rest.
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
-              <a href={NPM} target="_blank" rel="noreferrer" className="press inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-primary-foreground font-medium border border-primary/20 hover:brightness-110 transition-all">
-                <Package size={18} /> browser-pii-shield
+              <a href={REPO} target="_blank" rel="noreferrer" className="press inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-primary-foreground font-medium border border-primary/20 hover:brightness-110 transition-all">
+                <Github size={18} /> View on GitHub
               </a>
               <button onClick={() => navigate('/')} className="press inline-flex items-center gap-2 px-6 py-3 rounded-full border border-border hover:border-primary/50 transition-all">
                 More projects <ArrowRight size={18} />

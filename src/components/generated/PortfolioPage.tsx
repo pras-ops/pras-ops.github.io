@@ -1,11 +1,13 @@
 
 
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useEffect, useState, useRef, lazy, Suspense } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { Github, Linkedin, Menu, X, ChevronDown, Code, Database, BarChart3, Brain, ArrowRight, Eye, Shield, Target, Server, Globe, Layers, FileText, Zap, Briefcase } from 'lucide-react';
+import { Github, Linkedin, Mail, Menu, X, ChevronDown, Brain, ArrowRight, Eye, Shield, Layers, FileText, Zap, Target } from 'lucide-react';
 import { useNavigate, Link } from 'react-router-dom';
-import HeroBackground from '../NetworkBackground';
 import TiltCard from '../TiltCard';
+
+// Lazy-load Three.js background — keeps it off the critical rendering path so the page paints fast
+const HeroBackground = lazy(() => import('../NetworkBackground'));
 
 const PortfolioPage: React.FC = () => {
   const [activeSection, setActiveSection] = useState('hero');
@@ -38,10 +40,8 @@ const PortfolioPage: React.FC = () => {
   }, []);
 
   const navItems = [
-    { id: 'about', label: 'About Me' },
     { id: 'projects', label: 'Projects' },
-    { id: 'skills', label: 'Skills' },
-    { id: 'blog', label: 'Blog' },
+    { id: 'about', label: 'About' },
     { id: 'contact', label: 'Contact' }
   ];
 
@@ -73,63 +73,97 @@ const PortfolioPage: React.FC = () => {
   }, []);
 
   const skillGroups = [
-    { label: 'Data & Cloud',   items: ['Python', 'SQL', 'AWS', 'Docker', 'Git'] },
-    { label: 'Applied AI',     items: ['Machine Learning', 'LLM / WebGPU', 'Browser AI'] },
-    { label: 'Web & Extensions', items: ['React', 'TypeScript', 'Chrome APIs', 'Web Scraping'] },
-    { label: 'Visualization',  items: ['Tableau', 'Power BI'] },
+    { label: 'AI & Agents',            items: ['MCP', 'LLM Agents', 'RAG', 'LLM Evaluation', 'Claude API', 'OpenAI API', 'Gemini'] },
+    { label: 'Languages & Frameworks', items: ['Python', 'FastAPI', 'Django', 'React', 'TypeScript', 'Java'] },
+    { label: 'Automation',             items: ['n8n', 'Playwright', 'Selenium', 'Google Apps Script'] },
+    { label: 'Data & Cloud',           items: ['SQL', 'PostgreSQL', 'GCP', 'AWS', 'Docker', 'Grafana', 'Tableau'] },
   ];
 
-  const projects = [
+  const projects: Array<{
+    title: string; description: string; tech: string[]; category: string;
+    type: 'professional' | 'personal'; metric?: string;
+    github?: string; demo?: string; route?: string;
+  }> = [
+    // ── Professional work ────────────────────────────────────────────
+    {
+      title: 'Financial Reconciliation Engine',
+      description: 'A US client was losing $45K a month to errors in manual transaction reconciliation. I built a validation pipeline that pulls records with SQL, cross-checks them against external portals with Selenium, and flags every mismatch. Overpayments fell to $10K a month. I also built the forecasting models and documented the process for the operations team.',
+      tech: ['Python', 'SQL', 'Selenium'],
+      category: 'Finance Automation',
+      type: 'professional',
+      metric: '$45K → $10K monthly overpayments',
+    },
+    {
+      title: 'MCP Marketing Intelligence Platform',
+      description: 'Designed and shipped an MCP server on GCP Cloud Run that gives AI agents 100+ marketing tools. Set up access controls, memory and documentation for the rollout, and kept it within a fixed monthly budget. Alongside it, built n8n automations and image and video pipelines (Imagen, Veo) for ad creative, and mentored an intern who shipped six production automations.',
+      tech: ['MCP', 'Python', 'GCP Cloud Run', 'n8n'],
+      category: 'AI Infrastructure',
+      type: 'professional',
+      metric: '100+ tools',
+    },
+    {
+      title: 'Omnichannel AI Quoting Engine',
+      description: 'Customer enquiries arrived through Gmail, WhatsApp and the website, and each one needed a quote. I built one pipeline that collects them all, uses an LLM to work out what the customer is asking for, and turns the request into a quote.',
+      tech: ['LLMs', 'Gmail', 'WhatsApp', 'Web forms'],
+      category: 'AI Automation',
+      type: 'professional',
+      metric: 'Enquiry to quote',
+    },
+    {
+      title: 'Interest-Free Credit Approval System',
+      description: 'A UAE company offers customers an interest-free credit line, in line with Sharia rules. Lenders working this way earn no interest and typically cannot keep late fees, so the check before approval matters most. I built the system that checks the documents each customer agrees to share, assesses whether they can afford to repay, and connects several separate systems into one workflow that ends in an approval decision.',
+      tech: ['Document verification', 'Affordability checks', 'Systems integration'],
+      category: 'FinTech',
+      type: 'professional',
+      metric: 'Sharia-compliant credit',
+    },
+    // ── Products and open source ──────────────────────────────────────────────────
+    {
+      title: 'RRL — Retrieval Reputation Layer',
+      description: 'Learns from verified outcomes which documents or agent tools actually work, and ranks them accordingly. Benchmarked on live MCP servers with poisoned and flaky tools, with the cases where simpler methods win reported too. On PyPI, with LangChain and LlamaIndex adapters.',
+      github: 'https://github.com/pras-ops/retrieval-reputation-layer',
+      route: '/cag',
+      tech: ['Python', 'FastAPI', 'Thompson Sampling', 'PyPI'],
+      category: 'Applied AI · Evaluation',
+      type: 'personal',
+    },
+    {
+      title: 'ScrapeWizard',
+      description: 'Python CLI that finds the repeating data on a web page, names the fields and saves them with a small recipe you can run again. No AI key needed. Recipes report what changed and repair themselves when a site changes. 40+ GitHub stars.',
+      github: 'https://github.com/pras-ops/ScrapeWizard',
+      route: '/scrape-wizard',
+      tech: ['Python', 'CLI', 'YAML recipes', 'Playwright'],
+      category: 'Web Scraping CLI',
+      type: 'personal',
+    },
     {
       title: 'Folioflight',
-      description: 'Chrome Extension — Private job-application autofill and tracker. Fills Workday, Greenhouse, Lever and 80+ job sites from your profile, tracks resume versions, and updates your board from email. Local AI only chooses among your own data. Live on the Chrome Web Store.',
+      description: 'Chrome extension that fills job applications from your profile on Workday, Greenhouse, Lever and 80+ job sites, and tracks which resume version you sent. Its local AI only chooses among your own data.',
       demo: 'https://chromewebstore.google.com/detail/folioflight-%E2%80%94-private-aut/hjilobbnknlplgpijpfcbljnmafgfgic',
-      github: '',
       route: '/folioflight',
       tech: ['TypeScript', 'React', 'Chrome MV3', 'Local AI'],
       category: 'Web Extension',
-      icon: Briefcase
+      type: 'personal',
     },
     {
       title: 'Browser PII Shield',
-      description: 'A privacy-first JavaScript SDK that redacts sensitive PII (emails, SSNs, credit cards, names) entirely client-side before prompts reach cloud LLMs — then restores the originals locally in the response. Reversible placeholder mapping, a one-line shielded fetch proxy, and hybrid regex + local-WebGPU-LLM redaction keep data on-device for HIPAA / GDPR / SOC2.',
-      demo: 'https://www.npmjs.com/package/browser-pii-shield',
-      github: 'https://github.com/pras-ops/Local_processing_llm',
+      description: 'JavaScript SDK that strips personal data from prompts before they leave the browser, then restores the original values in the reply. Instant regex checks, plus an optional local model running on WebGPU.',
+      github: 'https://github.com/pras-ops/redactkit',
       route: '/browser-pii-shield',
-      tech: ['JavaScript', 'WebGPU', 'WebLLM', 'NPM SDK'],
+      tech: ['JavaScript', 'WebGPU', 'WebLLM'],
       category: 'Privacy SDK',
-      icon: Shield
-    },
-    {
-      title: 'RRL — Retrieval Reputation Layer',
-      description: 'A lightweight reputation layer that sits on top of any retriever and converts verified downstream outcomes into a ranking signal — boosting documents that have actually helped and decaying ones that go stale. Built on per-document Beta counters with safeguards against sycophantic feedback.',
-      demo: '',
-      github: 'https://github.com/pras-ops/retrieval-reputation-layer',
-      route: '/cag',
-      tech: ['Python', 'FastAPI', 'Sentence-Transformers', 'Thompson Sampling'],
-      category: 'Applied AI · Research',
-      icon: Layers
+      type: 'personal',
     },
     {
       title: 'Transcript Extractor',
-      description: "A local-first Chrome extension that turns video lectures into searchable, annotated study notes. Cleans captions from Udemy, Coursera, YouTube and most HTML5 lecture players, adds highlights, notes and screenshots at exact timestamps, searches every course by meaning, and exports to 10 formats. No network requests and no LLM: statistics first, Chrome's on-device AI optional.",
+      description: 'Chrome extension that turns video lectures from Udemy, Coursera and YouTube into searchable, annotated study notes, and exports them in 10 formats. Makes no network requests. 390+ users on the Chrome Web Store.',
       demo: 'https://chromewebstore.google.com/detail/transcript-extractor/fjohldgflidaghednclaijiafmchlnbh',
       github: 'https://github.com/pras-ops/udemy-transcript-extractor',
       route: '/transcript-extractor',
       tech: ['React 19', 'TypeScript', 'Manifest V3', 'Model2Vec'],
       category: 'Web Extension',
-      icon: FileText
+      type: 'personal',
     },
-    {
-      title: 'ScrapeWizard',
-      description: 'Point it at a page, get the data. No AI key needed. A Python CLI that finds the repeating data on a web page (product cards, table rows, listings), names the fields, and saves the data with a small YAML recipe you can run again. Plain HTTP first, a browser only when the page needs one. Recipes report what changed and repair themselves when a site changes.',
-      demo: '',
-      github: 'https://github.com/pras-ops/ScrapeWizard',
-      route: '/scrape-wizard',
-      tech: ['Python', 'CLI', 'YAML recipes', 'Playwright'],
-      category: 'Web Scraping CLI',
-      icon: Database
-    }
   ];
 
   return (
@@ -137,8 +171,10 @@ const PortfolioPage: React.FC = () => {
       {/* Scroll Progress Bar */}
       <div ref={progressBarRef} className="scroll-progress-bar" aria-hidden="true" />
 
-      {/* 3D Network Background */}
-      <HeroBackground />
+      {/* 3D Network Background — loads after page paint, never blocks LCP */}
+      <Suspense fallback={null}>
+        <HeroBackground />
+      </Suspense>
 
       {/* Overlay Gradient for depth */}
       <div className="fixed inset-0 pointer-events-none z-0 bg-gradient-to-b from-transparent via-background/50 to-background" />
@@ -221,25 +257,21 @@ const PortfolioPage: React.FC = () => {
             transition={{ duration: 0.8 }}
             className="max-w-4xl mx-auto space-y-8"
           >
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border bg-secondary/50 text-xs font-mono text-muted-foreground mx-auto">
-              <span className="pulse-dot w-1.5 h-1.5 rounded-full bg-emerald-400" /> Available for opportunities
-            </div>
-
             <motion.div style={{ opacity: heroOpacity, y: heroY }} className="space-y-8">
               <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight leading-tight text-foreground">
-                Building <span className="text-primary">AI & Data Solutions</span>
+                Building <span className="text-primary">AI systems</span> and
                 <br />
-                That Work in the <span className="text-white">Real World</span>
+                automating <span className="text-white">real business problems</span>
               </h1>
 
               <p className="text-xl md:text-2xl max-w-2xl mx-auto font-light text-muted-foreground">
-                Prioritizing Privacy, Performance, and Real-World Impact
+                AI Engineer building production systems, agents, and open-source tools. Based in India.
               </p>
 
               <div className="flex items-center justify-center gap-2 text-sm md:text-base text-muted-foreground">
                 <span>I'm <span className="text-primary font-semibold">Prashant Jacob</span></span>
                 <span className="w-1 h-1 rounded-full bg-border" />
-                <span>Data Engineer & Applied AI Developer</span>
+                <span>AI Engineer · NIT Warangal</span>
               </div>
 
               <div className="flex flex-wrap items-center justify-center gap-4 pt-8">
@@ -247,7 +279,7 @@ const PortfolioPage: React.FC = () => {
                   onClick={() => scrollToSection('projects')}
                   className="press px-8 py-3 bg-primary text-primary-foreground rounded-full font-medium shadow-lg shadow-primary/25 hover:shadow-primary/40 hover:brightness-110 transition-all flex items-center gap-2 border border-primary/20"
                 >
-                  Explore my work <ArrowRight size={18} />
+                  See projects <ArrowRight size={18} />
                 </button>
                 <button
                   onClick={() => scrollToSection('contact')}
@@ -275,7 +307,7 @@ const PortfolioPage: React.FC = () => {
               viewport={{ once: true }}
               className="md:col-span-1"
             >
-              <TiltCard className="h-full w-full glass-card rounded-3xl p-6 flex flex-col items-center justify-center text-center space-y-4">
+              <TiltCard className="h-full w-full glass-card rounded-xl p-6 flex flex-col items-center justify-center text-center space-y-4">
                 <div className="relative w-32 h-32 rounded-full p-[2px] bg-gradient-to-br from-amber-300 via-amber-500 to-amber-700 shadow-lg shadow-primary/20">
                   <div className="w-full h-full rounded-full grid place-items-center bg-background border-4 border-background">
                     <span className="font-mono font-extrabold text-4xl text-primary tracking-tighter select-none">PJ</span>
@@ -284,7 +316,7 @@ const PortfolioPage: React.FC = () => {
                 <div>
                   <h3 className="text-xl font-bold text-white">About Me</h3>
                   <p className="text-sm mt-2 leading-relaxed text-muted-foreground">
-                    I build privacy-focused tools and applied AI systems that solve actual problems.
+                    Based in India (IST). Studied AI and Machine Learning at NIT Warangal.
                   </p>
                 </div>
               </TiltCard>
@@ -298,20 +330,23 @@ const PortfolioPage: React.FC = () => {
               transition={{ delay: 0.1 }}
               className="md:col-span-3"
             >
-              <TiltCard className="h-full w-full glass-panel rounded-3xl p-8 flex flex-col justify-center relative overflow-hidden">
+              <TiltCard className="h-full w-full glass-panel rounded-xl p-8 flex flex-col justify-center relative overflow-hidden">
                 <div className="absolute top-0 right-0 p-8 opacity-10">
                   <Shield size={120} />
                 </div>
-                <h3 className="text-2xl font-bold mb-4 text-white">Privacy-First Engineering</h3>
+                <h3 className="text-2xl font-bold mb-4 text-white">AI Engineer</h3>
                 <p className="text-lg max-w-2xl leading-relaxed text-slate-300">
-                  My work centers on intelligent systems that respect user data. I specialize in on-device processing and efficient data pipelines that reduce reliance on external clouds when possible.
+                  I have 3 years of experience turning slow, error-prone manual work into systems that run on their own. That has covered financial reconciliation, QA automation and full-stack web apps. Today I lead AI adoption at an agency, building MCP servers, agent tooling and generative pipelines. I also maintain open-source tools for retrieval, scraping and privacy.
                 </p>
-                <div className="mt-6 flex gap-4">
+                <div className="mt-6 flex gap-4 flex-wrap">
                   <div className="flex items-center gap-2 text-sm text-primary bg-amber-950/30 px-3 py-1 rounded-full border border-amber-900/50">
-                    <Shield size={14} /> Data Privacy
+                    <Brain size={14} /> LLM Systems
                   </div>
                   <div className="flex items-center gap-2 text-sm text-primary bg-amber-950/30 px-3 py-1 rounded-full border border-amber-900/50">
-                    <Zap size={14} /> High Performance
+                    <Zap size={14} /> Production Automation
+                  </div>
+                  <div className="flex items-center gap-2 text-sm text-primary bg-amber-950/30 px-3 py-1 rounded-full border border-amber-900/50">
+                    <Shield size={14} /> Open Source
                   </div>
                 </div>
               </TiltCard>
@@ -348,153 +383,93 @@ const PortfolioPage: React.FC = () => {
 
             {/* 4. Projects Section */}
             <div className="md:col-span-4 mt-8" id="projects">
-              <h3 className="text-2xl font-bold mb-6 text-white">Featured Projects</h3>
-              
-              <div className="space-y-6">
-                {/* Featured Project - Big Horizontal Card */}
-                {projects.filter(p => p.title === 'Browser PII Shield').map((project, idx) => (
-                  <motion.div
-                    key={idx}
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.6 }}
-                  >
-                    <div className="w-full glass-panel rounded-3xl p-8 border border-border bg-card/40 flex flex-col lg:flex-row gap-8 items-center hover:border-primary/30 transition-all">
-                      <div className="flex-1 space-y-4">
-                        <div className="flex items-center gap-3">
-                          <div className="p-3 rounded-lg bg-slate-800">
-                            <project.icon size={24} className="text-primary" />
-                          </div>
-                          <span className="text-xs font-mono px-2 py-1 rounded bg-primary/10 border border-primary/20 text-primary">FEATURED SOLUTION</span>
-                        </div>
-                        <h4 className="text-2xl font-extrabold text-white">{project.title}</h4>
-                        <p className="text-muted-foreground leading-relaxed">
-                          {project.description}
-                        </p>
-                        <div className="flex flex-wrap gap-2">
-                          {project.tech.map(t => (
-                            <span key={t} className="text-xs font-medium px-2 py-1 rounded text-slate-300 bg-secondary border border-border">
-                              {t}
-                            </span>
-                          ))}
-                        </div>
-                        <div className="flex gap-4 pt-2">
-                          <Link
-                            to="/browser-pii-shield"
-                            className="press px-6 py-2.5 bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl text-sm font-bold transition-all shadow-lg shadow-primary/25 flex items-center gap-2"
-                          >
-                            <Eye size={18} /> View Case Study
-                          </Link>
-                          <a
-                            href={project.github}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="press px-6 py-2.5 rounded-lg border border-border hover:border-primary/50 text-foreground bg-transparent text-sm font-medium transition-all flex items-center gap-2"
-                          >
-                            <Github size={16} /> Codebase
-                          </a>
-                        </div>
+
+              {/* ── Professional Work ── */}
+              <div className="mb-20">
+                <h3 className="text-2xl font-bold text-white mb-8">Professional Work</h3>
+
+                {/* Featured: Financial Reconciliation Engine */}
+                {projects.filter(p => p.type === 'professional' && p.title === 'Financial Reconciliation Engine').map((project, idx) => (
+                  <motion.div key={idx} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
+                    <div className="w-full glass-panel rounded-xl p-8 border border-border bg-card/40 hover:border-primary/30 transition-all mb-6">
+                      <div className="flex flex-wrap items-center gap-3 mb-4">
+                        <span className="text-xs font-medium text-primary">{project.category}</span>
+                        <span className="text-xs font-mono font-semibold text-emerald-400 bg-emerald-400/10 border border-emerald-400/20 px-2.5 py-1 rounded-full">{project.metric}</span>
                       </div>
-                      <div className="w-full lg:w-[420px] shrink-0">
-                        {/* Terminal Mock */}
-                        <div className="rounded-xl border border-border bg-background/95 font-mono text-xs overflow-hidden shadow-2xl">
-                          <div className="flex gap-1.5 px-3 py-2.5 border-b border-border bg-secondary/30">
-                            <span className="w-2.5 h-2.5 rounded-full bg-red-400/70"/>
-                            <span className="w-2.5 h-2.5 rounded-full bg-amber-400/70"/>
-                            <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/70"/>
-                          </div>
-                          <pre className="p-4 leading-relaxed text-muted-foreground">
-                            <span className="text-primary">$</span> npm i browser-pii-shield<br/>
-                            <span className="text-emerald-400">✓</span> ready<br/>
-                            import {'{ Preprocessor }'} from 'browser-pii-shield'<br/>
-                            const {'{ redacted }'} = await pre.redact(text) <span className="text-muted-foreground/60">{'// PII → {{EMAIL_1}}'}</span>
-                          </pre>
-                        </div>
+                      <h4 className="text-2xl font-extrabold text-white mb-3">{project.title}</h4>
+                      <p className="text-muted-foreground leading-relaxed mb-6 max-w-3xl">{project.description}</p>
+                      <div className="flex flex-wrap gap-2">
+                        {project.tech.map(t => <span key={t} className="text-xs font-medium px-2 py-1 rounded text-slate-300 bg-secondary border border-border">{t}</span>)}
                       </div>
                     </div>
                   </motion.div>
                 ))}
 
-                {/* Other Projects - 3 Column Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                  {projects.filter(p => p.title !== 'Browser PII Shield').map((project, idx) => (
-                    <motion.div
-                      key={idx}
-                      initial={{ opacity: 0, y: 20 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: idx * 0.1, duration: 0.5 }}
-                      className="flex"
-                    >
-                      <TiltCard className="w-full glass-panel rounded-2xl p-6 hover:border-primary/30 transition-all group flex flex-col justify-between bg-card/40 border border-border">
-                        <div>
-                          <div className="flex justify-between items-start mb-4">
-                            <div className="p-3 rounded-lg bg-slate-800">
-                              <project.icon size={24} className="text-primary" />
-                            </div>
-                            {project.github && (
-                              <a href={project.github} target="_blank" rel="noreferrer" className="transition-colors text-muted-foreground hover:text-foreground">
-                                <Github size={20} />
-                              </a>
-                            )}
-                          </div>
-
-                          <h4 className="text-lg font-bold mb-2 text-white">{project.title}</h4>
-                          <p className="text-sm mb-4 line-clamp-3 text-muted-foreground">
-                            {project.description}
-                          </p>
-
-                          <div className="flex flex-wrap gap-2 mb-6">
-                            {project.tech.map(t => (
-                              <span key={t} className="text-xs font-medium px-2 py-1 rounded text-slate-300 bg-secondary border border-border">
-                                {t}
-                              </span>
-                            ))}
-                          </div>
+                {/* Professional grid: 3-col */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                  {projects.filter(p => p.type === 'professional' && p.title !== 'Financial Reconciliation Engine').map((project, idx) => (
+                    <motion.div key={idx} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: idx * 0.08, duration: 0.5 }}>
+                      <div className="glass-panel rounded-xl p-6 border border-border bg-card/40 hover:border-primary/30 transition-all h-full flex flex-col">
+                        <div className="flex flex-wrap justify-between items-start gap-2 mb-3">
+                          <span className="text-xs font-medium text-primary">{project.category}</span>
+                          {project.metric && <span className="text-xs font-mono text-emerald-400/80 bg-emerald-400/10 px-2 py-0.5 rounded-full">{project.metric}</span>}
                         </div>
+                        <h4 className="text-base font-bold text-white mb-2">{project.title}</h4>
+                        <p className="text-sm text-muted-foreground leading-relaxed mb-4 flex-1">{project.description}</p>
+                        <div className="flex flex-wrap gap-1.5 mt-auto pt-2">
+                          {project.tech.map(t => <span key={t} className="text-xs px-2 py-0.5 rounded text-slate-400 bg-secondary border border-border">{t}</span>)}
+                        </div>
+                      </div>
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
 
-                        <div className="mt-auto pt-2">
+              {/* ── Products & Open Source ── */}
+              <div>
+                <h3 className="text-2xl font-bold text-white mb-8">Products & Open Source</h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                  {projects.filter(p => p.type === 'personal').map((project, idx) => (
+                    <motion.div key={idx} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: idx * 0.1, duration: 0.5 }} className="flex">
+                      <TiltCard className="w-full glass-panel rounded-xl p-5 hover:border-primary/30 transition-all group flex flex-col bg-card/40 border border-border">
+                        <div className="flex justify-between items-start mb-3">
+                          <span className="text-xs font-medium text-primary">{project.category}</span>
+                          {project.github && <a href={project.github} target="_blank" rel="noreferrer" className="transition-colors text-muted-foreground hover:text-foreground"><Github size={16} /></a>}
+                        </div>
+                        <h4 className="text-sm font-bold mb-2 text-white">{project.title}</h4>
+                        <p className="text-xs leading-relaxed mb-3 text-muted-foreground flex-1">{project.description}</p>
+                        <div className="flex flex-wrap gap-1.5 mb-4">
+                          {project.tech.map(t => <span key={t} className="text-xs px-1.5 py-0.5 rounded text-slate-400 bg-secondary border border-border">{t}</span>)}
+                        </div>
+                        <div className="mt-auto">
                           {project.route ? (
-                            <Link
-                              to={project.route}
-                              className="press w-full py-2 bg-secondary hover:bg-primary hover:text-primary-foreground rounded-lg text-sm font-medium transition-colors flex items-center justify-center gap-2 text-foreground border border-border"
-                            >
-                              <Eye size={16} /> View Details
+                            <Link to={project.route} className="press w-full py-1.5 bg-secondary hover:bg-primary hover:text-primary-foreground rounded-lg text-xs font-medium transition-colors flex items-center justify-center gap-1.5 text-foreground border border-border">
+                              <Eye size={13} /> View Details
                             </Link>
                           ) : project.demo ? (
-                            <a
-                              href={project.demo}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="press w-full py-2 bg-secondary hover:bg-primary hover:text-primary-foreground rounded-lg text-sm font-medium transition-colors flex items-center justify-center gap-2 text-foreground text-center border border-border"
-                            >
-                              <Eye size={16} /> View Demo
+                            <a href={project.demo} target="_blank" rel="noreferrer" className="press w-full py-1.5 bg-secondary hover:bg-primary hover:text-primary-foreground rounded-lg text-xs font-medium transition-colors flex items-center justify-center gap-1.5 text-foreground text-center border border-border">
+                              <Eye size={13} /> View Demo
                             </a>
-                          ) : (
-                            <a
-                              href={project.github}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="press w-full py-2 bg-secondary hover:bg-primary hover:text-primary-foreground rounded-lg text-sm font-medium transition-colors flex items-center justify-center gap-2 text-foreground text-center border border-border"
-                            >
-                              <Github size={16} /> View Code
+                          ) : project.github ? (
+                            <a href={project.github} target="_blank" rel="noreferrer" className="press w-full py-1.5 bg-secondary hover:bg-primary hover:text-primary-foreground rounded-lg text-xs font-medium transition-colors flex items-center justify-center gap-1.5 text-foreground text-center border border-border">
+                              <Github size={13} /> View Code
                             </a>
-                          )}
+                          ) : null}
                         </div>
                       </TiltCard>
                     </motion.div>
                   ))}
                 </div>
               </div>
+
             </div>
 
             {/* 5. Blog Teaser Section */}
-            <div className="md:col-span-4 mt-12 rounded-3xl p-8 border border-border bg-card/20" id="blog">
+            <div className="md:col-span-4 mt-12 rounded-xl p-8 border border-border bg-card/20" id="blog">
               <div className="flex flex-col md:flex-row justify-between items-center mb-8 gap-4">
                 <div>
                   <h3 className="text-2xl font-bold text-white">Blog & Notes</h3>
-                  <p className="text-muted-foreground">Thoughts on Scraping, Engineering, and AI</p>
+                  <p className="text-muted-foreground">Notes on web scraping and shipping browser extensions</p>
                 </div>
                 <button 
                   onClick={() => setShowAllPosts(!showAllPosts)}
@@ -559,15 +534,18 @@ const PortfolioPage: React.FC = () => {
 
             {/* 6. Footer / Check Me Out */}
             <div className="md:col-span-4 mt-8 flex flex-col items-center justify-center py-12 space-y-6" id="contact">
-              <h3 className="text-3xl font-bold text-white">Ready to Collaborate?</h3>
-              <a href="mailto:jacobprashant20@gmail.com" className="text-3xl md:text-5xl font-bold hover:text-primary transition-colors font-sans text-center px-4">
-                jacobprashant20@gmail.com
-              </a>
+              <h3 className="text-3xl font-bold text-white">Get in touch</h3>
+              <p className="text-muted-foreground max-w-lg text-center text-base">
+                Open to AI engineering roles and technical conversations. Based in India (IST).
+              </p>
               <div className="flex gap-4">
-                <a href="https://github.com/pras-ops" target="_blank" rel="noreferrer" className="press p-4 rounded-full text-white hover:bg-slate-700 bg-slate-800 transition-colors">
+                <a href="mailto:jacobprashant20@gmail.com" className="press p-4 rounded-full text-white hover:bg-primary/80 bg-slate-800 transition-colors" title="Email Prashant">
+                  <Mail size={24} />
+                </a>
+                <a href="https://github.com/pras-ops" target="_blank" rel="noreferrer" className="press p-4 rounded-full text-white hover:bg-slate-700 bg-slate-800 transition-colors" title="GitHub">
                   <Github size={24} />
                 </a>
-                <a href="https://linkedin.com/in/prashant--j" target="_blank" rel="noreferrer" className="press p-4 rounded-full text-white hover:bg-blue-700 bg-slate-800 transition-colors">
+                <a href="https://linkedin.com/in/prashant--j" target="_blank" rel="noreferrer" className="press p-4 rounded-full text-white hover:bg-blue-700 bg-slate-800 transition-colors" title="LinkedIn">
                   <Linkedin size={24} />
                 </a>
               </div>

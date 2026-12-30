@@ -275,7 +275,7 @@ scrapewizard https://example.com/orders --login`;
           <section>
             <SectionLabel>See it run</SectionLabel>
             <h2 className="text-2xl md:text-3xl font-bold mb-6">One command, two files</h2>
-            <div className="grid lg:grid-cols-2 gap-5 items-start">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
               <div className="rounded-2xl border border-border bg-background/80 overflow-hidden">
                 <div className="flex gap-1.5 px-4 py-3 border-b border-border bg-secondary/30">
                   <span className="w-2.5 h-2.5 rounded-full bg-red-400/70" />
@@ -299,7 +299,7 @@ scrapewizard https://example.com/orders --login`;
           <section>
             <SectionLabel>What it does</SectionLabel>
             <h2 className="text-2xl md:text-3xl font-bold mb-8">From a URL to clean, named columns</h2>
-            <div className="grid md:grid-cols-2 gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               {groups.map((g) => (
                 <Card key={g.title}>
                   <div className="flex items-center gap-3 mb-5">
@@ -330,7 +330,7 @@ scrapewizard https://example.com/orders --login`;
               comes from data embedded in the page, the container starts with <Mono>data:</Mono> and the fields are paths instead of
               selectors. Run memory and any saved sign-in live in a <Mono>.scrapewizard/</Mono> folder beside the recipe.
             </p>
-            <div className="grid lg:grid-cols-5 gap-5 items-start">
+            <div className="grid grid-cols-1 lg:grid-cols-5 gap-5 items-start">
               <div className="lg:col-span-3"><CodeBlock label="books.recipe.yaml">{recipe}</CodeBlock></div>
               <div className="lg:col-span-2"><CodeBlock label="embedded data">{embeddedRecipe}</CodeBlock></div>
             </div>
@@ -360,7 +360,7 @@ scrapewizard https://example.com/orders --login`;
 
             <h3 className="text-lg font-bold mt-10 mb-3">Column names, on a site whose classes are all styling</h3>
             <p className="text-sm text-muted-foreground mb-4">GitHub trending, with no AI:</p>
-            <div className="grid md:grid-cols-2 gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <Card className="!p-5">
                 <div className="text-xs font-mono text-muted-foreground mb-2">BEFORE</div>
                 <code className="font-mono text-sm text-muted-foreground break-words">title, text, text_2, number, number_2, text_3</code>
@@ -380,7 +380,7 @@ scrapewizard https://example.com/orders --login`;
           <section>
             <SectionLabel>Known limits</SectionLabel>
             <h2 className="text-2xl md:text-3xl font-bold mb-6">What it doesn't do</h2>
-            <div className="grid md:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {limits.map(([t, d]) => (
                 <Card key={t} className="!p-5">
                   <h3 className="font-bold flex items-start gap-2 text-sm"><AlertTriangle size={16} className="text-amber-400 shrink-0 mt-0.5" /> {t}</h3>
@@ -394,7 +394,7 @@ scrapewizard https://example.com/orders --login`;
           <section>
             <SectionLabel>Quick start</SectionLabel>
             <h2 className="text-2xl md:text-3xl font-bold mb-6">Install and run</h2>
-            <div className="grid lg:grid-cols-2 gap-5 items-start">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
               <div className="space-y-3">
                 <p className="text-sm text-muted-foreground">Install from source</p>
                 <CodeBlock label="terminal">{installSnippet}</CodeBlock>
@@ -415,7 +415,7 @@ scrapewizard https://example.com/orders --login`;
           </section>
 
           {/* Older parts */}
-          <section className="grid md:grid-cols-2 gap-5">
+          <section className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <Card>
               <div className="flex items-center gap-2 mb-3">
                 <Sparkles size={18} className="text-primary" />

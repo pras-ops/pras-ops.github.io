@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=Geist+Mono:wght@100..900&display=swap');
+/* Fonts loaded via <link> preconnect in index.html for better LCP */
 @import 'tailwindcss';
 
 @source "../index.html";
@@ -133,10 +133,8 @@ code, pre, .font-mono {
 @media (hover: hover) and (pointer: fine) {
   .glass-card:hover,
   .glass-panel:hover {
-    border-color: color-mix(in oklch, var(--primary) 45%, transparent);
-    box-shadow:
-      0 0 0 1px color-mix(in oklch, var(--primary) 18%, transparent),
-      0 24px 50px -28px color-mix(in oklch, var(--primary) 50%, transparent);
+    border-color: color-mix(in oklch, var(--primary) 55%, transparent);
+    box-shadow: 0 0 0 1px color-mix(in oklch, var(--primary) 20%, transparent);
   }
 }
 
@@ -176,13 +174,14 @@ code, pre, .font-mono {
   transform: scale(0.97);
 }
 
-/* Mono section label */
+/* Skill category label — no uppercase tracking, reads as a label not AI scaffolding */
 .section-label {
-  font-family: 'Geist Mono', monospace;
-  font-size: 0.72rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--primary);
+  font-family: 'Hanken Grotesk', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--muted-foreground);
 }
 
 /* Subtle film grain for depth */
