@@ -1,12 +1,15 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { Mail, Github, Linkedin, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { Mail, Github, Linkedin, ArrowRight, ArrowUpRight, ChevronDown } from 'lucide-react';
 import EmailMenu from './EmailMenu';
 
 const ease = [0.25, 1, 0.5, 1] as const;
 
-const serviceGroups = [
+interface ServiceItem { title: string; desc: string; built?: string }
+interface ServiceGroup { title: string; items: ServiceItem[] }
+
+const serviceGroups: ServiceGroup[] = [
   {
     title: 'Finance and documents',
     items: [
@@ -74,6 +77,59 @@ const serviceGroups = [
   },
 ];
 
+const pickItems = (keep: (item: ServiceItem) => boolean) =>
+  serviceGroups
+    .map(group => ({ ...group, items: group.items.filter(keep) }))
+    .filter(group => group.items.length > 0);
+
+const builtGroups = pickItems(item => Boolean(item.built));
+const moreGroups = pickItems(item => !item.built);
+const moreCount = moreGroups.reduce((total, group) => total + group.items.length, 0);
+
+const results = [
+  { value: '$45K to $10K', label: 'Monthly overpayments for a US client, after I automated their transaction checks' },
+  { value: '100+ ad accounts', label: 'Monitored automatically, replacing daily manual checks' },
+  { value: '80% less', label: 'Manual monitoring work, using automated checks and alerts' },
+];
+
+const questions = [
+  { q: 'How much does it cost?', a: 'It depends on the task. You get a price in the plan, before any work starts, so you can decide first.' },
+  { q: 'How long does it take?', a: 'A small fix and a full system are very different. The plan includes a timeline for your project.' },
+  { q: 'What about our data and logins?', a: 'You decide what I can access. We agree on it in the plan before I connect to anything.' },
+  { q: 'Do we need to change our tools?', a: 'Usually not. I start with the tools you already use, and only suggest a new one if there is a clear reason.' },
+  { q: 'What happens after it goes live?', a: 'You get clear notes so your team can run it. If you want ongoing help, we can agree on that in the plan.' },
+  { q: 'What if it is not worth automating?', a: 'I will tell you. Some tasks are rare or quick enough that doing them by hand is cheaper.' },
+];
+
+const GroupList: React.FC<{ groups: ServiceGroup[] }> = ({ groups }) => (
+  <>
+    {groups.map(group => (
+            <div
+              key={group.title}
+              className="grid grid-cols-1 md:grid-cols-[11rem_minmax(0,1fr)] gap-x-10 gap-y-8"
+              style={{ padding: '2.5rem 0', borderTop: '1px solid #e5e7eb' }}
+            >
+              <h4 style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontSize: '1.25rem', fontWeight: 700, color: '#92400e', lineHeight: 1.3 }}>
+                {group.title}
+              </h4>
+              <ul className="grid grid-cols-1 lg:grid-cols-2 gap-x-10 gap-y-8 items-start">
+                {group.items.map(item => (
+                  <li key={item.title}>
+                    <h5 style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontSize: '1.125rem', fontWeight: 700, color: '#111', marginBottom: '0.4rem' }}>
+                      {item.title}
+                    </h5>
+                    <p style={{ color: '#4b5563', lineHeight: 1.65, maxWidth: '36rem' }}>{item.desc}</p>
+                    {item.built && (
+                      <p style={{ color: '#92400e', fontWeight: 500, fontSize: '0.9375rem', lineHeight: 1.6, maxWidth: '36rem', marginTop: '0.4rem' }}>{item.built}</p>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+  </>
+);
+
 const steps = [
   { n: '1', title: 'You describe the task', desc: 'Tell me what your team does by hand today. No jargon needed.' },
   { n: '2', title: 'I send a short plan', desc: 'What I would build, how long it takes, and what it costs.' },
@@ -82,6 +138,8 @@ const steps = [
 ];
 
 const WorkWithMePage: React.FC = () => {
+  const [showMore, setShowMore] = useState(false);
+
   useEffect(() => {
     const previous = document.title;
     document.title = 'Business automation | Prashant Jacob';
@@ -108,7 +166,7 @@ const WorkWithMePage: React.FC = () => {
           </Link>
         </nav>
 
-        <div className="max-w-6xl mx-auto px-6 pt-16 pb-20">
+        <div className="max-w-6xl mx-auto px-6 pt-16 pb-20 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_24rem] gap-x-16 gap-y-14 items-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -136,7 +194,7 @@ const WorkWithMePage: React.FC = () => {
             </h1>
 
             <p style={{ fontSize: '1.125rem', color: '#fde68a', maxWidth: '36rem', lineHeight: 1.65, marginBottom: '2.5rem' }}>
-              I build automations that cut your team's repetitive work, in any department. If your team does it by hand on a computer, it is worth asking about.
+              I connect the tools you already use and automate the repetitive work between them, from invoices and leads to reports and customer messages.
             </p>
 
             <div className="flex flex-wrap gap-4">
@@ -159,6 +217,14 @@ const WorkWithMePage: React.FC = () => {
             </div>
           </motion.div>
 
+          <dl aria-label="Results from my past work" style={{ borderTop: '1px solid #b45309' }}>
+            {results.map(item => (
+              <div key={item.value} style={{ padding: '1.25rem 0', borderBottom: '1px solid #b45309' }}>
+                <dt style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontSize: '1.5rem', fontWeight: 700, color: '#fff', letterSpacing: '-0.02em' }}>{item.value}</dt>
+                <dd style={{ color: '#fde68a', fontSize: '0.9375rem', lineHeight: 1.55, marginTop: '0.25rem' }}>{item.label}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
 
@@ -172,33 +238,36 @@ const WorkWithMePage: React.FC = () => {
           >
             What I can automate for you
           </h2>
-          <p style={{ color: '#4b5563', lineHeight: 1.65, maxWidth: '36rem', marginBottom: '3.5rem' }}>
-            These are examples, not a fixed menu. Most projects are a mix of several, or something new. Where I have built something similar, I say so. Those results come from my full-time roles and open-source work.
+          <p style={{ color: '#4b5563', lineHeight: 1.65, maxWidth: '36rem', marginBottom: '3rem' }}>
+            These are examples, not a fixed menu. Most projects are a mix of several, or something new.
           </p>
-          {serviceGroups.map(group => (
-            <div
-              key={group.title}
-              className="grid grid-cols-1 md:grid-cols-[11rem_minmax(0,1fr)] gap-x-10 gap-y-8"
-              style={{ padding: '2.5rem 0', borderTop: '1px solid #e5e7eb' }}
+          <h3 style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontSize: '1.5rem', fontWeight: 700, color: '#111', marginBottom: '0.5rem' }}>
+            Similar to work I have done
+          </h3>
+          <p style={{ color: '#4b5563', lineHeight: 1.65, maxWidth: '36rem', marginBottom: '2rem' }}>
+            The results come from my full-time roles and open-source work.
+          </p>
+          <GroupList groups={builtGroups} />
+
+          <div style={{ borderTop: '1px solid #e5e7eb', padding: '2rem 0' }}>
+            <button
+              type="button"
+              aria-expanded={showMore}
+              aria-controls="more-examples"
+              onClick={() => setShowMore(open => !open)}
+              className="inline-flex items-center gap-2 transition-colors hover:bg-amber-50"
+              style={{ border: '1px solid #92400e', color: '#92400e', fontWeight: 600, padding: '0.75rem 1.5rem', borderRadius: '9999px', fontSize: '0.9rem', cursor: 'pointer' }}
             >
-              <h3 style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontSize: '1.25rem', fontWeight: 700, color: '#92400e', lineHeight: 1.3 }}>
-                {group.title}
-              </h3>
-              <ul className="grid grid-cols-1 lg:grid-cols-2 gap-x-10 gap-y-8 items-start">
-                {group.items.map(item => (
-                  <li key={item.title}>
-                    <h4 style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontSize: '1.125rem', fontWeight: 700, color: '#111', marginBottom: '0.4rem' }}>
-                      {item.title}
-                    </h4>
-                    <p style={{ color: '#4b5563', lineHeight: 1.65, maxWidth: '36rem' }}>{item.desc}</p>
-                    {'built' in item && (
-                      <p style={{ color: '#92400e', fontWeight: 500, fontSize: '0.9375rem', lineHeight: 1.6, maxWidth: '36rem', marginTop: '0.4rem' }}>{item.built}</p>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+              {showMore ? 'Show fewer examples' : `See ${moreCount} more examples`}
+              <ChevronDown size={16} style={{ transform: showMore ? 'rotate(180deg)' : 'none' }} />
+            </button>
+          </div>
+          <div id="more-examples" hidden={!showMore}>
+            <h3 style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontSize: '1.5rem', fontWeight: 700, color: '#111', marginBottom: '2rem' }}>
+              More I can build for you
+            </h3>
+            <GroupList groups={moreGroups} />
+          </div>
 
           {/* Open invitation */}
           <div style={{ background: '#fef3c7', borderRadius: '1rem', padding: '2rem', marginTop: '1rem' }}>
@@ -241,6 +310,25 @@ const WorkWithMePage: React.FC = () => {
                 </motion.div>
               ))}
             </div>
+          </div>
+        </section>
+
+        {/* Questions */}
+        <section id="questions" style={{ borderTop: '1px solid #f3f4f6' }}>
+          <div className="max-w-6xl mx-auto px-6 py-20">
+            <h2
+              style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontSize: 'clamp(1.75rem, 4vw, 2.25rem)', fontWeight: 800, color: '#111', letterSpacing: '-0.02em', marginBottom: '3rem' }}
+            >
+              Common questions
+            </h2>
+            <dl className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-10">
+              {questions.map(item => (
+                <div key={item.q}>
+                  <dt style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontSize: '1.125rem', fontWeight: 700, color: '#111', marginBottom: '0.4rem' }}>{item.q}</dt>
+                  <dd style={{ color: '#4b5563', lineHeight: 1.65, maxWidth: '32rem' }}>{item.a}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </section>
 
