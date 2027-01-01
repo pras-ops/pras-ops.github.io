@@ -167,6 +167,33 @@ const PortfolioPage: React.FC = () => {
     },
   ];
 
+  const moreWork = [
+    {
+      title: 'Ads account monitoring',
+      result: '100+ accounts',
+      description: 'A Google Apps Script system that checks the health of Meta and Google Ads accounts and alerts the right team. It replaced daily manual checks.',
+      tech: 'Google Apps Script, Meta Ads, Google Ads',
+    },
+    {
+      title: 'AI lead generation engine',
+      result: 'Higher email reply rates',
+      description: 'Finds companies that match set criteria, qualifies and scores them, and prepares the leads for personalized outreach.',
+      tech: 'n8n, OpenAI API, Google Maps',
+    },
+    {
+      title: 'Asset management system',
+      result: '50% less audit time',
+      description: 'Led the build of a web app that replaced error-prone spreadsheets, with single sign-on and role-based access. Hosting costs about $15 a month.',
+      tech: 'React, Django, PostgreSQL, Docker, AWS',
+    },
+    {
+      title: 'Platform monitoring and QA automation',
+      result: '80% less manual monitoring',
+      description: 'Scripts that watch client dashboards for unusual data and alert the operations team, plus regression test suites for a streaming platform.',
+      tech: 'Python, Selenium, Playwright, Java, TestNG',
+    },
+  ];
+
   return (
     <div className="min-h-screen grain bg-background text-foreground font-sans">
       {/* Scroll Progress Bar */}
@@ -426,6 +453,25 @@ const PortfolioPage: React.FC = () => {
                 </div>
               </div>
 
+              {/* ── More work ── */}
+              <div className="mb-16">
+                <h3 className="text-2xl font-bold text-white mb-6">More work</h3>
+                <ul className="glass-panel rounded-xl border border-border bg-card/40 px-6 divide-y divide-border">
+                  {moreWork.map(item => (
+                    <li key={item.title} className="grid grid-cols-1 md:grid-cols-[16rem_minmax(0,1fr)] gap-x-10 gap-y-2 py-6">
+                      <div>
+                        <h4 className="text-base font-bold text-white">{item.title}</h4>
+                        <p className="text-sm font-medium text-emerald-400 mt-1">{item.result}</p>
+                      </div>
+                      <div>
+                        <p className="text-sm text-muted-foreground leading-relaxed max-w-2xl">{item.description}</p>
+                        <p className="text-sm text-slate-400 mt-2">{item.tech}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
               {/* ── Products & Open Source ── */}
               <div>
                 <h3 className="text-2xl font-bold text-white mb-8">Products & Open Source</h3>
@@ -550,7 +596,7 @@ const PortfolioPage: React.FC = () => {
                   <Linkedin size={24} />
                 </a>
               </div>
-              <p className="text-sm text-muted-foreground">© 2026 Prashant Jacob. Built with React & Three.js.</p>
+              <p className="text-sm text-muted-foreground">© {new Date().getFullYear()} Prashant Jacob. Built with React & Three.js.</p>
             </div>
 
           </div>

@@ -41,12 +41,19 @@ const BrowserPiiShieldPage: React.FC = () => {
   ];
 
   const browsers = ['Chrome 113+', 'Edge 113+', 'Safari', 'Firefox'];
-  const stack = ['JavaScript', 'WebGPU', 'WebLLM', 'Llama-3.2-1B', 'MIT'];
+  const stack = ['JavaScript', 'WebGPU', 'WebLLM', 'Llama-3.2-1B', 'Apache 2.0'];
   const compliance = ['HIPAA', 'GDPR', 'SOC2'];
   const providers = ['OpenAI', 'Anthropic', 'Groq', 'Cohere', 'OpenRouter'];
 
+  const installSnippet =
+`git clone https://github.com/pras-ops/redactkit.git
+cd redactkit && npm install && npm run build
+
+# then, inside your own project
+npm install /path/to/redactkit`;
+
   const redactSnippet =
-`import { Preprocessor } from 'browser-pii-shield';
+`import { Preprocessor } from '@pras-ops/redactkit';
 
 const pre = new Preprocessor();
 
@@ -60,7 +67,7 @@ const restored = pre.restore(cloudResponse, map);
 // restored → original values, reconstructed locally`;
 
   const fetchSnippet =
-`import { Preprocessor, createShieldedFetch } from 'browser-pii-shield';
+`import { Preprocessor, createShieldedFetch } from '@pras-ops/redactkit';
 
 // Drop-in: outgoing prompts auto-redacted, streams auto-restored
 globalThis.fetch = createShieldedFetch(new Preprocessor());
@@ -96,7 +103,7 @@ await fetch('https://api.openai.com/v1/chat/completions', {
             style={{ background: 'radial-gradient(60% 60% at 50% 0%, color-mix(in oklch, var(--primary) 16%, transparent), transparent 70%)' }}
           />
           <div className="max-w-5xl mx-auto px-4 sm:px-6 py-16 md:py-24">
-            <SectionLabel>Privacy SDK · Client-side · MIT</SectionLabel>
+            <SectionLabel>Privacy SDK · Client-side · Apache 2.0</SectionLabel>
             <div className="flex items-center gap-3">
               <div className="p-2.5 rounded-xl bg-primary/10 border border-primary/30">
                 <Shield size={28} className="text-primary" />
@@ -225,6 +232,12 @@ await fetch('https://api.openai.com/v1/chat/completions', {
           <section>
             <SectionLabel>Quick start</SectionLabel>
             <h2 className="text-2xl md:text-3xl font-bold mb-6">Two ways in</h2>
+            <div className="space-y-3 mb-5">
+              <p className="text-sm text-muted-foreground">
+                The SDK is now called RedactKit. It is not on npm yet, so build it from GitHub first.
+              </p>
+              <CodeBlock label="terminal">{installSnippet}</CodeBlock>
+            </div>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
               <div className="space-y-3">
                 <p className="text-sm text-muted-foreground">Reversible redaction — no model required.</p>
@@ -331,7 +344,7 @@ await fetch('https://api.openai.com/v1/chat/completions', {
             <Shield size={32} className="text-primary mx-auto mb-4" />
             <h2 className="text-2xl md:text-3xl font-bold mb-3">Ship cloud-LLM features without shipping the data</h2>
             <p className="text-muted-foreground max-w-xl mx-auto mb-8">
-              MIT-licensed, zero-dependency for the rules tier, and a one-line drop-in for the rest.
+              Apache 2.0 licensed, zero-dependency for the rules tier, and a one-line drop-in for the rest.
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
               <a href={REPO} target="_blank" rel="noreferrer" className="press inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-primary-foreground font-medium border border-primary/20 hover:brightness-110 transition-all">

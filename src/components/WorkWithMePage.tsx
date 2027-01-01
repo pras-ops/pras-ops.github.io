@@ -31,8 +31,9 @@ const serviceGroups = [
   {
     title: 'Reporting and data',
     items: [
+      { title: 'Google Sheets and Gmail automation', desc: 'Use Google Apps Script to update sheets, send emails and alerts, and create documents, without buying another tool.' },
       { title: 'Scheduled reports', desc: 'Pull numbers from your CRM, database and spreadsheets, and deliver the finished report by email or Slack on a schedule.' },
-      { title: 'Ad account monitoring', desc: 'Watch every Meta and Google Ads account and alert the right team when one needs attention.', built: 'I built this for 100+ accounts. It replaced daily manual checks.' },
+      { title: 'Ad account monitoring', desc: 'Watch every Meta and Google Ads account and alert the right team when one needs attention.', built: 'I built this with Google Apps Script for 100+ accounts. It replaced daily manual checks.' },
       { title: 'Live CRM dashboard', desc: 'Send leads from Salesforce or another CRM into a dashboard built around the questions your team asks.', built: 'I built this for Salesforce leads.' },
       { title: 'Error dashboard with suggested fixes', desc: 'See errors from all your systems on one screen. Each one comes with a suggested fix, and the dashboard tells you whether it can apply that fix for you.', built: 'I built this as part of an integrated dashboard.' },
       { title: 'All your data in one place', desc: 'Bring your CRM, payments, spreadsheets and website traffic into one database you can report on and ask questions of.' },
@@ -308,7 +309,7 @@ const WorkWithMePage: React.FC = () => {
         {/* Footer */}
         <footer style={{ borderTop: '1px solid #f3f4f6' }}>
           <div className="max-w-6xl mx-auto px-6 py-8 flex justify-between items-center">
-            <span style={{ fontSize: '0.875rem', color: '#9ca3af' }}>© 2026 Prashant Jacob</span>
+            <span style={{ fontSize: '0.875rem', color: '#9ca3af' }}>© {new Date().getFullYear()} Prashant Jacob</span>
             <Link
               to="/"
               className="inline-flex items-center gap-1 transition-colors"

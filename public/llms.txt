@@ -16,6 +16,10 @@ Prashant Jacob is an AI Engineer based in India with 3 years of experience turni
 - **MCP Marketing Intelligence Platform:** An MCP server on GCP Cloud Run that gives AI agents 100+ marketing tools.
 - **Omnichannel AI Quoting Engine:** Collects enquiries from Gmail, WhatsApp and the web, and turns them into quotes with an LLM.
 - **Interest-Free Credit Approval System:** Checks customer documents and ability to repay for a UAE company offering Sharia-compliant credit.
+- **Ads account monitoring:** Google Apps Script system that checks 100+ Meta and Google Ads accounts and alerts the right team.
+- **AI lead generation engine:** Finds, qualifies and scores companies with n8n, OpenAI and Google Maps.
+- **Asset management system:** React, Django and AWS web app that halved audit time.
+- **Platform monitoring and QA automation:** Python, Selenium and Java scripts that cut manual monitoring by 80%.
 
 ## Products and Open Source
 - **RRL (Retrieval Reputation Layer):** Ranks documents and agent tools by verified outcomes. Python, on PyPI. https://github.com/pras-ops/retrieval-reputation-layer (page: /cag)
